@@ -1,0 +1,14 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+shiftsync:
+  jwt:
+    secret: test-only-secret-key-change-me-test-only-secret-key-32b
+    access-token-ttl-minutes: 60
+    refresh-token-ttl-days: 14
+  cors:
+    allowed-origins: http://localhost:5173

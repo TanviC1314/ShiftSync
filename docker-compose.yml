@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shiftsync
+      POSTGRES_USER: shiftsync
+      POSTGRES_PASSWORD: shiftsync
+    ports:
+      - "5432:5432"
+    volumes:
+      - shiftsync-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shiftsync -d shiftsync"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: shiftsync
+      DB_USERNAME: shiftsync
+      DB_PASSWORD: shiftsync
+      JWT_SECRET: ${JWT_SECRET:-change-this-32-byte-minimum-dev-secret-key}
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./client
+      args:
+        VITE_API_BASE_URL: /api
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  shiftsync-postgres-data:

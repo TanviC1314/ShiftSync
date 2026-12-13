@@ -1,0 +1,32 @@
+# Java / Maven
+backend/target/
+*.class
+*.jar
+!**/maven-wrapper.jar
+
+# Node
+client/node_modules/
+client/dist/
+client/dist-ssr/
+client/coverage/
+client/*.tsbuildinfo
+client/vite.config.js
+client/vite.config.d.ts
+*.local
+
+# Env files
+.env
+client/.env
+client/.env.*
+!**/.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
