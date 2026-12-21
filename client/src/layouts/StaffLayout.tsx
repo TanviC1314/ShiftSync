@@ -4,6 +4,7 @@ import { useAuth } from "@/context/AuthContext";
 const NAV_ITEMS = [
   { to: "/staff", label: "Home", icon: "🏠" },
   { to: "/staff/schedule", label: "Schedule", icon: "📅" },
+  { to: "/staff/availability", label: "Availability", icon: "🗓️" },
   { to: "/staff/requests", label: "Requests", icon: "✋" },
   { to: "/staff/profile", label: "Profile", icon: "👤" }
 ];

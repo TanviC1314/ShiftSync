@@ -9,9 +9,12 @@ import { OwnerDashboardPage } from "@/pages/owner/OwnerDashboardPage";
 import { EmployeesPage } from "@/pages/owner/EmployeesPage";
 import { LocationsPage } from "@/pages/owner/LocationsPage";
 import { DepartmentsPage } from "@/pages/owner/DepartmentsPage";
+import { ShiftsPage } from "@/pages/owner/ShiftsPage";
 import { StaffLayout } from "@/layouts/StaffLayout";
 import { StaffDashboardPage } from "@/pages/staff/StaffDashboardPage";
 import { StaffProfilePage } from "@/pages/staff/StaffProfilePage";
+import { StaffSchedulePage } from "@/pages/staff/StaffSchedulePage";
+import { StaffAvailabilityPage } from "@/pages/staff/StaffAvailabilityPage";
 import { StaffPlaceholderPage } from "@/pages/staff/StaffPlaceholderPage";
 
 function HomeRedirect() {
@@ -33,21 +36,15 @@ export function AppRouter() {
           <Route path="/owner/employees" element={<EmployeesPage />} />
           <Route path="/owner/locations" element={<LocationsPage />} />
           <Route path="/owner/departments" element={<DepartmentsPage />} />
+          <Route path="/owner/shifts" element={<ShiftsPage />} />
         </Route>
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={["STAFF"]} />}>
         <Route element={<StaffLayout />}>
           <Route path="/staff" element={<StaffDashboardPage />} />
-          <Route
-            path="/staff/schedule"
-            element={
-              <StaffPlaceholderPage
-                title="Schedule coming soon"
-                description="Your weekly and monthly shift calendar arrives in the next chunk."
-              />
-            }
-          />
+          <Route path="/staff/schedule" element={<StaffSchedulePage />} />
+          <Route path="/staff/availability" element={<StaffAvailabilityPage />} />
           <Route
             path="/staff/requests"
             element={
