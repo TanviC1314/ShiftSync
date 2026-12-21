@@ -33,10 +33,17 @@ Infra
 - [x] GitHub Actions CI (backend build+test, frontend lint+test+build)
 - [x] README with local and Docker run instructions
 
-## Chunk 2 — Shift scheduling & availability — not started
-- [ ] Staff: submit weekly availability, view weekly/monthly calendar, shift details, notifications
-- [ ] Owner: create/edit/delete shifts, weekly rotas, publish schedules, staffing requirements
-- [ ] Scheduling rules: overlap detection, availability conflicts, max hours, min rest, understaffing warnings
+## Chunk 2 — Shift scheduling & availability — in progress
+- [x] Staff: submit/edit weekly availability (per day: hours or marked unavailable)
+- [x] Staff: view assigned shifts (own schedule, status DRAFT/PUBLISHED)
+- [x] Owner: create/edit/delete shifts, assign an employee, publish a shift
+- [x] Scheduling rules enforced server-side: overlap detection, availability conflicts
+      (assigning a shift on a day the employee marked unavailable), minimum rest period
+      between shifts (from the employee's contract)
+- [ ] Weekly/monthly calendar view (currently a flat list)
+- [ ] Weekly rotas as a batch concept (shifts are created/published individually)
+- [ ] Staffing requirements per shift/role, understaffing warnings
+- [ ] Notifications (shift assigned/changed, schedule published)
 
 ## Chunk 3 — Attendance, shift swaps & leave — not started
 - [ ] Clock in/out, scheduled vs actual hours, late/early/missed detection, correction requests
