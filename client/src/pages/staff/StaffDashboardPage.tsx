@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Spinner } from "@/components/ui/Spinner";
 import { Alert } from "@/components/ui/Alert";
+import { ClockWidget } from "@/components/ClockWidget";
 import { employeeApi } from "@/api/employeeApi";
 import { useAuth } from "@/context/AuthContext";
 import type { Employee } from "@/types/workforce";
@@ -26,6 +27,8 @@ export function StaffDashboardPage() {
       </div>
 
       {error && <Alert tone="error">{error}</Alert>}
+
+      <ClockWidget />
 
       {!profile && !error ? (
         <Spinner />

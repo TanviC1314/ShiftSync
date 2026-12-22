@@ -10,12 +10,13 @@ import { EmployeesPage } from "@/pages/owner/EmployeesPage";
 import { LocationsPage } from "@/pages/owner/LocationsPage";
 import { DepartmentsPage } from "@/pages/owner/DepartmentsPage";
 import { ShiftsPage } from "@/pages/owner/ShiftsPage";
+import { ApprovalsPage } from "@/pages/owner/ApprovalsPage";
 import { StaffLayout } from "@/layouts/StaffLayout";
 import { StaffDashboardPage } from "@/pages/staff/StaffDashboardPage";
 import { StaffProfilePage } from "@/pages/staff/StaffProfilePage";
 import { StaffSchedulePage } from "@/pages/staff/StaffSchedulePage";
 import { StaffAvailabilityPage } from "@/pages/staff/StaffAvailabilityPage";
-import { StaffPlaceholderPage } from "@/pages/staff/StaffPlaceholderPage";
+import { StaffRequestsPage } from "@/pages/staff/StaffRequestsPage";
 
 function HomeRedirect() {
   const { isAuthenticated, session } = useAuth();
@@ -37,6 +38,7 @@ export function AppRouter() {
           <Route path="/owner/locations" element={<LocationsPage />} />
           <Route path="/owner/departments" element={<DepartmentsPage />} />
           <Route path="/owner/shifts" element={<ShiftsPage />} />
+          <Route path="/owner/approvals" element={<ApprovalsPage />} />
         </Route>
       </Route>
 
@@ -45,15 +47,7 @@ export function AppRouter() {
           <Route path="/staff" element={<StaffDashboardPage />} />
           <Route path="/staff/schedule" element={<StaffSchedulePage />} />
           <Route path="/staff/availability" element={<StaffAvailabilityPage />} />
-          <Route
-            path="/staff/requests"
-            element={
-              <StaffPlaceholderPage
-                title="Requests coming soon"
-                description="Shift swaps and leave requests arrive in the next chunk."
-              />
-            }
-          />
+          <Route path="/staff/requests" element={<StaffRequestsPage />} />
           <Route path="/staff/profile" element={<StaffProfilePage />} />
         </Route>
       </Route>
