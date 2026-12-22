@@ -45,10 +45,14 @@ Infra
 - [ ] Staffing requirements per shift/role, understaffing warnings
 - [ ] Notifications (shift assigned/changed, schedule published)
 
-## Chunk 3 — Attendance, shift swaps & leave — not started
-- [ ] Clock in/out, scheduled vs actual hours, late/early/missed detection, correction requests
-- [ ] Shift swap requests, cover offers, manager approval
-- [ ] Leave requests and approval, leave history
+## Chunk 3 — Attendance, shift swaps & leave — in progress
+- [x] Clock in/out (one active session per employee), late detection against the scheduled shift
+- [x] Shift swap requests (hand off a shift, optionally to a named colleague), manager approval
+      reassigns the shift
+- [x] Leave requests and approval/rejection workflow
+- [x] Owner "Approvals" page (leave, swaps, recent attendance); staff "Requests" page
+- [ ] Early/missed-shift detection, correction requests
+- [ ] Cover offers to multiple colleagues at once (currently a single named target or open)
 - [ ] Notifications for all of the above
 
 ## Chunk 4 — Owner analytics, reports & complete prototype — not started
