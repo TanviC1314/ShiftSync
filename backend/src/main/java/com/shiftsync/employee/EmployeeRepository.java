@@ -11,4 +11,6 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     Optional<Employee> findByIdAndBusinessId(Long id, Long businessId);
 
     Optional<Employee> findByUserId(Long userId);
+
+    long countByBusinessIdAndEmploymentStatus(Long businessId, EmploymentStatus employmentStatus);
 }

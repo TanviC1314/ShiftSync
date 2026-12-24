@@ -14,4 +14,6 @@ public interface ShiftRepository extends JpaRepository<Shift, Long> {
     Optional<Shift> findByIdAndBusinessId(Long id, Long businessId);
 
     List<Shift> findByEmployeeIdAndEndsAtAfterAndStartsAtBefore(Long employeeId, Instant startsAt, Instant endsAt);
+
+    long countByBusinessIdAndStatusAndStartsAtAfter(Long businessId, ShiftStatus status, Instant startsAt);
 }

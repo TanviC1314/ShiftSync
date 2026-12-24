@@ -11,4 +11,6 @@ public interface LocationRepository extends JpaRepository<Location, Long> {
     Optional<Location> findByIdAndBusinessId(Long id, Long businessId);
 
     boolean existsByBusinessIdAndNameIgnoreCase(Long businessId, String name);
+
+    long countByBusinessId(Long businessId);
 }

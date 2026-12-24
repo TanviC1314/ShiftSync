@@ -9,4 +9,6 @@ public interface DepartmentRepository extends JpaRepository<Department, Long> {
     List<Department> findByBusinessIdOrderByNameAsc(Long businessId);
 
     Optional<Department> findByIdAndBusinessId(Long id, Long businessId);
+
+    long countByBusinessId(Long businessId);
 }

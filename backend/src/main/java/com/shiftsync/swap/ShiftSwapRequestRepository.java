@@ -11,4 +11,6 @@ public interface ShiftSwapRequestRepository extends JpaRepository<ShiftSwapReque
     List<ShiftSwapRequest> findByRequestingEmployeeIdOrderByCreatedAtDesc(Long employeeId);
 
     Optional<ShiftSwapRequest> findByIdAndBusinessId(Long id, Long businessId);
+
+    long countByBusinessIdAndStatus(Long businessId, SwapStatus status);
 }
