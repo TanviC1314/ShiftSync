@@ -55,10 +55,14 @@ Infra
 - [ ] Cover offers to multiple colleagues at once (currently a single named target or open)
 - [ ] Notifications for all of the above
 
-## Chunk 4 — Owner analytics, reports & complete prototype — not started
-- [ ] Workforce overview, shift analytics, attendance analytics
-- [ ] Labour cost analytics (hourly rates already captured on `employees`/`employee_contracts`)
-- [ ] CSV/PDF exports
+## Chunk 4 — Owner analytics, reports & complete prototype — in progress
+- [x] Workforce overview (active employees, locations, departments, upcoming published shifts,
+      pending leave/swap requests)
+- [x] Attendance analytics (sessions, completed, late count, total hours worked over a rolling window)
+- [x] Labour cost analytics by location, from completed attendance records × employee hourly rate
+- [x] Owner "Insights" page surfacing all of the above
+- [x] CSV export for labour cost
+- [ ] PDF exports
 - [ ] Seeded realistic demo data
 
 ## Phase 2 — small daily improvements — not started

@@ -92,20 +92,23 @@ npm run lint
 npm run build
 ```
 
-## Chunk 1 — what works today
+## What works today
 
-- Register a new business and its owner account.
-- Log in as owner, manager or staff with JWT-based authentication and role-based access control.
-- Owners/managers can create locations and departments.
-- Owners/managers can add employees, assign them OWNER/MANAGER/STAFF roles, a location, a
-  department and contracted weekly hours.
-- Staff can log in and see their own profile; they cannot see other employees' data
-  (enforced server-side via the authenticated user's business and role, never from client input).
-- Every record is scoped to the business the logged-in user belongs to — multi-tenant isolation
-  is enforced in the service layer, not just the UI.
+- **Chunk 1 — Foundation & auth**: register a business and its owner account; JWT login with
+  role-based access control (OWNER/MANAGER/STAFF); locations, departments and employees
+  (with role, location, department and contracted weekly hours); every record scoped to the
+  logged-in user's business, enforced server-side, never from client input.
+- **Chunk 2 — Scheduling**: owners/managers create, assign, edit, publish and delete shifts;
+  staff submit weekly availability and view their own schedule; server-side overlap,
+  availability-conflict and minimum-rest-period rules.
+- **Chunk 3 — Attendance, swaps & leave**: staff clock in/out (flagged late against the
+  scheduled shift); staff request leave and shift swaps; owners/managers approve or reject
+  both from one Approvals page.
+- **Chunk 4 — Analytics**: an owner Insights page with a workforce overview, an attendance
+  summary (sessions, lateness, hours worked) and labour cost by location, computed from
+  completed attendance records and employee hourly rates, with CSV export.
 
-Shift scheduling, attendance tracking, shift swaps/leave and analytics are **not** built yet —
-see `IMPLEMENTATION_CHECKLIST.md` for what's next (Chunks 2–4).
+See `IMPLEMENTATION_CHECKLIST.md` for exactly what's done vs. still open in each chunk.
 
 ## API documentation
 
