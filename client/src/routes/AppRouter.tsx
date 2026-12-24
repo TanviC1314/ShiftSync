@@ -11,6 +11,7 @@ import { LocationsPage } from "@/pages/owner/LocationsPage";
 import { DepartmentsPage } from "@/pages/owner/DepartmentsPage";
 import { ShiftsPage } from "@/pages/owner/ShiftsPage";
 import { ApprovalsPage } from "@/pages/owner/ApprovalsPage";
+import { InsightsPage } from "@/pages/owner/InsightsPage";
 import { StaffLayout } from "@/layouts/StaffLayout";
 import { StaffDashboardPage } from "@/pages/staff/StaffDashboardPage";
 import { StaffProfilePage } from "@/pages/staff/StaffProfilePage";
@@ -39,6 +40,7 @@ export function AppRouter() {
           <Route path="/owner/departments" element={<DepartmentsPage />} />
           <Route path="/owner/shifts" element={<ShiftsPage />} />
           <Route path="/owner/approvals" element={<ApprovalsPage />} />
+          <Route path="/owner/insights" element={<InsightsPage />} />
         </Route>
       </Route>
 

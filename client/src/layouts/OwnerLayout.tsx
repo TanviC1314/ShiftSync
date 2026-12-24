@@ -3,6 +3,7 @@ import { useAuth } from "@/context/AuthContext";
 
 const NAV_ITEMS = [
   { to: "/owner", label: "Dashboard", end: true },
+  { to: "/owner/insights", label: "Insights" },
   { to: "/owner/shifts", label: "Shifts" },
   { to: "/owner/approvals", label: "Approvals" },
   { to: "/owner/employees", label: "Employees" },
