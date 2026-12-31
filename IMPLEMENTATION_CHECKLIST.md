@@ -51,9 +51,12 @@ Infra
       reassigns the shift
 - [x] Leave requests and approval/rejection workflow
 - [x] Owner "Approvals" page (leave, swaps, recent attendance); staff "Requests" page
-- [ ] Early/missed-shift detection, correction requests
+- [x] Missed-shift detection (a published, assigned shift with no attendance record once it has
+      started), surfaced to owners/managers on the Approvals page
+- [x] In-app notifications: shift published, leave/swap approved or rejected — bell with unread
+      count on both the owner and staff layouts
+- [ ] Early-arrival / correction requests
 - [ ] Cover offers to multiple colleagues at once (currently a single named target or open)
-- [ ] Notifications for all of the above
 
 ## Chunk 4 — Owner analytics, reports & complete prototype — in progress
 - [x] Workforce overview (active employees, locations, departments, upcoming published shifts,
@@ -62,8 +65,9 @@ Infra
 - [x] Labour cost analytics by location, from completed attendance records × employee hourly rate
 - [x] Owner "Insights" page surfacing all of the above
 - [x] CSV export for labour cost
+- [x] Seeded realistic demo data (`backend/src/main/resources/db/demo-seed.sql`; see README
+      "Seeding demo data")
 - [ ] PDF exports
-- [ ] Seeded realistic demo data
 
 ## Phase 2 — small daily improvements — not started
 Smart scheduling, advanced analytics, employee experience polish, owner experience polish,

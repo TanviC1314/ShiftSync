@@ -72,6 +72,24 @@ cd backend
 ./mvnw clean verify    # unit + Testcontainers integration test (requires Docker running)
 ```
 
+### Seeding demo data
+
+`backend/src/main/resources/db/demo-seed.sql` is realistic demo data for exploring the app —
+one business ("Riverside Cafe"), an owner/manager/three staff, locations/departments, shift
+history (past and upcoming, one left unclocked so it shows up as a missed shift), a pending
+leave request and a pending shift-swap request. It is a plain SQL script, not a Flyway
+migration, so it's never applied automatically. Run it once against an already-migrated
+database:
+
+```powershell
+cd backend
+./mvnw spring-boot:run   # starts the app once, which runs the Flyway migrations, then Ctrl+C
+psql -h localhost -p 5432 -U shiftsync -d shiftsync -f src/main/resources/db/demo-seed.sql
+```
+
+All seeded users share the password `Demo1234!` (e.g. `owner@demo.shiftsync.dev`,
+`manager@demo.shiftsync.dev`, `alice@demo.shiftsync.dev`).
+
 ## Running the frontend locally (no Docker)
 
 Requires Node.js 20+.
