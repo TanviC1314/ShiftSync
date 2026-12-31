@@ -12,9 +12,11 @@ import com.shiftsync.employee.EmployeeContractRepository;
 import com.shiftsync.employee.EmployeeRepository;
 import com.shiftsync.location.Location;
 import com.shiftsync.location.LocationRepository;
+import com.shiftsync.attendance.AttendanceRepository;
 import com.shiftsync.availability.AvailabilityRepository;
 import com.shiftsync.notification.NotificationService;
 import com.shiftsync.notification.NotificationType;
+import com.shiftsync.shift.dto.MissedShiftResponse;
 import com.shiftsync.shift.dto.ShiftRequest;
 import com.shiftsync.shift.dto.ShiftResponse;
 import org.springframework.stereotype.Service;
@@ -38,11 +40,13 @@ public class ShiftService {
     private final EmployeeContractRepository contractRepository;
     private final AvailabilityRepository availabilityRepository;
     private final NotificationService notificationService;
+    private final AttendanceRepository attendanceRepository;
 
     public ShiftService(ShiftRepository shiftRepository, BusinessRepository businessRepository,
                          LocationRepository locationRepository, DepartmentRepository departmentRepository,
                          EmployeeRepository employeeRepository, EmployeeContractRepository contractRepository,
-                         AvailabilityRepository availabilityRepository, NotificationService notificationService) {
+                         AvailabilityRepository availabilityRepository, NotificationService notificationService,
+                         AttendanceRepository attendanceRepository) {
         this.shiftRepository = shiftRepository;
         this.businessRepository = businessRepository;
         this.locationRepository = locationRepository;
@@ -51,6 +55,7 @@ public class ShiftService {
         this.contractRepository = contractRepository;
         this.availabilityRepository = availabilityRepository;
         this.notificationService = notificationService;
+        this.attendanceRepository = attendanceRepository;
     }
 
     public ShiftResponse create(Long businessId, ShiftRequest request) {
@@ -120,6 +125,23 @@ public class ShiftService {
 
     public void delete(Long businessId, Long shiftId) {
         shiftRepository.delete(getOwned(businessId, shiftId));
+    }
+
+    @Transactional(readOnly = true)
+    public List<MissedShiftResponse> listMissedForBusiness(Long businessId) {
+        return shiftRepository
+                .findByBusinessIdAndStatusAndEmployeeIsNotNullAndStartsAtBeforeOrderByStartsAtDesc(
+                        businessId, ShiftStatus.PUBLISHED, java.time.Instant.now())
+                .stream()
+                .filter(shift -> !attendanceRepository.existsByShiftId(shift.getId()))
+                .map(shift -> new MissedShiftResponse(
+                        shift.getId(),
+                        shift.getEmployee().getId(),
+                        shift.getEmployee().getFullName(),
+                        shift.getLocation().getName(),
+                        shift.getStartsAt(),
+                        shift.getEndsAt()))
+                .toList();
     }
 
     private void validateAssignment(Employee employee, java.time.Instant startsAt, java.time.Instant endsAt,

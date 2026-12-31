@@ -3,6 +3,7 @@ package com.shiftsync.shift;
 import com.shiftsync.common.exception.ResourceNotFoundException;
 import com.shiftsync.employee.EmployeeRepository;
 import com.shiftsync.security.CurrentUserProvider;
+import com.shiftsync.shift.dto.MissedShiftResponse;
 import com.shiftsync.shift.dto.ShiftRequest;
 import com.shiftsync.shift.dto.ShiftResponse;
 import jakarta.validation.Valid;
@@ -39,6 +40,12 @@ public class ShiftController {
     @PreAuthorize("hasAnyRole('OWNER','MANAGER')")
     public List<ShiftResponse> list() {
         return shiftService.listForBusiness(currentUserProvider.get().businessId());
+    }
+
+    @GetMapping("/missed")
+    @PreAuthorize("hasAnyRole('OWNER','MANAGER')")
+    public List<MissedShiftResponse> missed() {
+        return shiftService.listMissedForBusiness(currentUserProvider.get().businessId());
     }
 
     @GetMapping("/me")

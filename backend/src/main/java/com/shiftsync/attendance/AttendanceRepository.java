@@ -14,4 +14,6 @@ public interface AttendanceRepository extends JpaRepository<AttendanceRecord, Lo
     Optional<AttendanceRecord> findFirstByEmployeeIdAndStatusOrderByClockInAtDesc(Long employeeId, AttendanceStatus status);
 
     List<AttendanceRecord> findByBusinessIdAndClockInAtAfter(Long businessId, Instant clockInAt);
+
+    boolean existsByShiftId(Long shiftId);
 }

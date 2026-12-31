@@ -1,5 +1,6 @@
 package com.shiftsync.shift;
 
+import com.shiftsync.attendance.AttendanceRepository;
 import com.shiftsync.availability.Availability;
 import com.shiftsync.availability.AvailabilityRepository;
 import com.shiftsync.business.Business;
@@ -48,12 +49,14 @@ class ShiftServiceTest {
     private AvailabilityRepository availabilityRepository;
     @Mock
     private NotificationService notificationService;
+    @Mock
+    private AttendanceRepository attendanceRepository;
 
     @Test
     void create_rejectsOverlappingShiftForSameEmployee() throws Exception {
         ShiftService service = new ShiftService(shiftRepository, businessRepository, locationRepository,
                 departmentRepository, employeeRepository, contractRepository, availabilityRepository,
-                notificationService);
+                notificationService, attendanceRepository);
 
         Business business = new Business("Corner Cafe", "corner-cafe-abc", "UTC");
         setId(business, Business.class, 1L);
@@ -84,7 +87,7 @@ class ShiftServiceTest {
     void create_rejectsWhenEmployeeIsUnavailableThatDay() throws Exception {
         ShiftService service = new ShiftService(shiftRepository, businessRepository, locationRepository,
                 departmentRepository, employeeRepository, contractRepository, availabilityRepository,
-                notificationService);
+                notificationService, attendanceRepository);
 
         Business business = new Business("Corner Cafe", "corner-cafe-abc", "UTC");
         setId(business, Business.class, 1L);
