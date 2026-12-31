@@ -8,8 +8,10 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { leaveApi } from "@/api/leaveApi";
 import { swapApi } from "@/api/swapApi";
 import { attendanceApi } from "@/api/attendanceApi";
+import { shiftApi } from "@/api/shiftApi";
 import { extractErrorMessage } from "@/api/client";
 import type { AttendanceRecord, DecisionStatus, LeaveRequest, ShiftSwapRequest } from "@/types/requests";
+import type { MissedShift } from "@/types/schedule";
 
 const STATUS_TONE: Record<DecisionStatus, "warning" | "success" | "danger"> = {
   PENDING: "warning",
@@ -21,6 +23,7 @@ export function ApprovalsPage() {
   const [leaveRequests, setLeaveRequests] = useState<LeaveRequest[] | null>(null);
   const [swapRequests, setSwapRequests] = useState<ShiftSwapRequest[] | null>(null);
   const [attendance, setAttendance] = useState<AttendanceRecord[] | null>(null);
+  const [missedShifts, setMissedShifts] = useState<MissedShift[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -28,6 +31,7 @@ export function ApprovalsPage() {
     leaveApi.all().then(setLeaveRequests).catch(() => setError("Couldn't load leave requests."));
     swapApi.all().then(setSwapRequests).catch(() => setError("Couldn't load swap requests."));
     attendanceApi.all().then(setAttendance).catch(() => setError("Couldn't load attendance."));
+    shiftApi.missed().then(setMissedShifts).catch(() => setError("Couldn't load missed shifts."));
   }
 
   useEffect(refresh, []);
@@ -143,6 +147,25 @@ export function ApprovalsPage() {
                 ) : (
                   <Badge tone={STATUS_TONE[request.status]}>{request.status}</Badge>
                 )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+
+      <Card title="Missed shifts">
+        {!missedShifts ? (
+          <Spinner />
+        ) : missedShifts.length === 0 ? (
+          <EmptyState title="No missed shifts" />
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {missedShifts.map((shift) => (
+              <li key={shift.id} className="flex items-center justify-between rounded-lg border border-slate-200 p-3 text-sm">
+                <span>
+                  {shift.employeeName} · {shift.locationName} · {new Date(shift.startsAt).toLocaleString()}
+                </span>
+                <Badge tone="danger">Missed</Badge>
               </li>
             ))}
           </ul>

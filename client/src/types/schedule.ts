@@ -31,3 +31,12 @@ export interface AvailabilityDay {
 }
 
 export const DAY_LABELS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+export interface MissedShift {
+  id: number;
+  employeeId: number;
+  employeeName: string;
+  locationName: string;
+  startsAt: string;
+  endsAt: string;
+}
