@@ -10,6 +10,7 @@ import com.shiftsync.employee.EmployeeContractRepository;
 import com.shiftsync.employee.EmployeeRepository;
 import com.shiftsync.location.Location;
 import com.shiftsync.location.LocationRepository;
+import com.shiftsync.notification.NotificationService;
 import com.shiftsync.shift.dto.ShiftRequest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -45,11 +46,14 @@ class ShiftServiceTest {
     private EmployeeContractRepository contractRepository;
     @Mock
     private AvailabilityRepository availabilityRepository;
+    @Mock
+    private NotificationService notificationService;
 
     @Test
     void create_rejectsOverlappingShiftForSameEmployee() throws Exception {
         ShiftService service = new ShiftService(shiftRepository, businessRepository, locationRepository,
-                departmentRepository, employeeRepository, contractRepository, availabilityRepository);
+                departmentRepository, employeeRepository, contractRepository, availabilityRepository,
+                notificationService);
 
         Business business = new Business("Corner Cafe", "corner-cafe-abc", "UTC");
         setId(business, Business.class, 1L);
@@ -79,7 +83,8 @@ class ShiftServiceTest {
     @Test
     void create_rejectsWhenEmployeeIsUnavailableThatDay() throws Exception {
         ShiftService service = new ShiftService(shiftRepository, businessRepository, locationRepository,
-                departmentRepository, employeeRepository, contractRepository, availabilityRepository);
+                departmentRepository, employeeRepository, contractRepository, availabilityRepository,
+                notificationService);
 
         Business business = new Business("Corner Cafe", "corner-cafe-abc", "UTC");
         setId(business, Business.class, 1L);

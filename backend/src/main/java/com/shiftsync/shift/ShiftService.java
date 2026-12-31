@@ -13,6 +13,8 @@ import com.shiftsync.employee.EmployeeRepository;
 import com.shiftsync.location.Location;
 import com.shiftsync.location.LocationRepository;
 import com.shiftsync.availability.AvailabilityRepository;
+import com.shiftsync.notification.NotificationService;
+import com.shiftsync.notification.NotificationType;
 import com.shiftsync.shift.dto.ShiftRequest;
 import com.shiftsync.shift.dto.ShiftResponse;
 import org.springframework.stereotype.Service;
@@ -21,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Service
@@ -34,11 +37,12 @@ public class ShiftService {
     private final EmployeeRepository employeeRepository;
     private final EmployeeContractRepository contractRepository;
     private final AvailabilityRepository availabilityRepository;
+    private final NotificationService notificationService;
 
     public ShiftService(ShiftRepository shiftRepository, BusinessRepository businessRepository,
                          LocationRepository locationRepository, DepartmentRepository departmentRepository,
                          EmployeeRepository employeeRepository, EmployeeContractRepository contractRepository,
-                         AvailabilityRepository availabilityRepository) {
+                         AvailabilityRepository availabilityRepository, NotificationService notificationService) {
         this.shiftRepository = shiftRepository;
         this.businessRepository = businessRepository;
         this.locationRepository = locationRepository;
@@ -46,6 +50,7 @@ public class ShiftService {
         this.employeeRepository = employeeRepository;
         this.contractRepository = contractRepository;
         this.availabilityRepository = availabilityRepository;
+        this.notificationService = notificationService;
     }
 
     public ShiftResponse create(Long businessId, ShiftRequest request) {
@@ -102,6 +107,14 @@ public class ShiftService {
     public ShiftResponse publish(Long businessId, Long shiftId) {
         Shift shift = getOwned(businessId, shiftId);
         shift.setStatus(ShiftStatus.PUBLISHED);
+
+        if (shift.getEmployee() != null) {
+            String when = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm").withZone(ZoneOffset.UTC)
+                    .format(shift.getStartsAt());
+            notificationService.notify(shift.getBusiness(), shift.getEmployee(), NotificationType.SHIFT_PUBLISHED,
+                    "Your shift on " + when + " has been published.");
+        }
+
         return toResponse(shift);
     }
 

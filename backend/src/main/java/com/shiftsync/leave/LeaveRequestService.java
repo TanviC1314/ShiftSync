@@ -8,6 +8,8 @@ import com.shiftsync.employee.Employee;
 import com.shiftsync.employee.EmployeeRepository;
 import com.shiftsync.leave.dto.LeaveRequestPayload;
 import com.shiftsync.leave.dto.LeaveRequestResponse;
+import com.shiftsync.notification.NotificationService;
+import com.shiftsync.notification.NotificationType;
 import com.shiftsync.user.User;
 import com.shiftsync.user.UserRepository;
 import org.springframework.stereotype.Service;
@@ -24,13 +26,16 @@ public class LeaveRequestService {
     private final BusinessRepository businessRepository;
     private final EmployeeRepository employeeRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     public LeaveRequestService(LeaveRequestRepository leaveRequestRepository, BusinessRepository businessRepository,
-                                EmployeeRepository employeeRepository, UserRepository userRepository) {
+                                EmployeeRepository employeeRepository, UserRepository userRepository,
+                                NotificationService notificationService) {
         this.leaveRequestRepository = leaveRequestRepository;
         this.businessRepository = businessRepository;
         this.employeeRepository = employeeRepository;
         this.userRepository = userRepository;
+        this.notificationService = notificationService;
     }
 
     public LeaveRequestResponse create(Long businessId, Long employeeId, LeaveRequestPayload payload) {
@@ -72,6 +77,13 @@ public class LeaveRequestService {
         request.setStatus(decision);
         request.setDecidedBy(decidingUser);
         request.setDecidedAt(Instant.now());
+
+        NotificationType type = decision == LeaveStatus.APPROVED ? NotificationType.LEAVE_APPROVED
+                : NotificationType.LEAVE_REJECTED;
+        String verb = decision == LeaveStatus.APPROVED ? "approved" : "rejected";
+        notificationService.notify(request.getBusiness(), request.getEmployee(), type,
+                "Your leave request for " + request.getStartsOn() + " to " + request.getEndsOn() + " was " + verb + ".");
+
         return toResponse(request);
     }
 

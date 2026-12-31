@@ -6,6 +6,8 @@ import com.shiftsync.common.exception.ConflictException;
 import com.shiftsync.common.exception.ResourceNotFoundException;
 import com.shiftsync.employee.Employee;
 import com.shiftsync.employee.EmployeeRepository;
+import com.shiftsync.notification.NotificationService;
+import com.shiftsync.notification.NotificationType;
 import com.shiftsync.shift.Shift;
 import com.shiftsync.shift.ShiftRepository;
 import com.shiftsync.swap.dto.ShiftSwapRequestPayload;
@@ -27,15 +29,17 @@ public class ShiftSwapRequestService {
     private final EmployeeRepository employeeRepository;
     private final ShiftRepository shiftRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     public ShiftSwapRequestService(ShiftSwapRequestRepository swapRepository, BusinessRepository businessRepository,
                                     EmployeeRepository employeeRepository, ShiftRepository shiftRepository,
-                                    UserRepository userRepository) {
+                                    UserRepository userRepository, NotificationService notificationService) {
         this.swapRepository = swapRepository;
         this.businessRepository = businessRepository;
         this.employeeRepository = employeeRepository;
         this.shiftRepository = shiftRepository;
         this.userRepository = userRepository;
+        this.notificationService = notificationService;
     }
 
     public ShiftSwapRequestResponse create(Long businessId, Long requestingEmployeeId, ShiftSwapRequestPayload payload) {
@@ -86,6 +90,14 @@ public class ShiftSwapRequestService {
         shift.setEmployee(request.getTargetEmployee());
 
         markDecided(request, SwapStatus.APPROVED, decidingUserId);
+
+        notificationService.notify(request.getBusiness(), request.getRequestingEmployee(),
+                NotificationType.SWAP_APPROVED, "Your shift swap request was approved.");
+        if (request.getTargetEmployee() != null) {
+            notificationService.notify(request.getBusiness(), request.getTargetEmployee(),
+                    NotificationType.SWAP_APPROVED, "You've been assigned a shift via a swap.");
+        }
+
         return toResponse(request);
     }
 
@@ -94,6 +106,10 @@ public class ShiftSwapRequestService {
                 .orElseThrow(() -> new ResourceNotFoundException("Shift swap request not found"));
         requirePending(request);
         markDecided(request, SwapStatus.REJECTED, decidingUserId);
+
+        notificationService.notify(request.getBusiness(), request.getRequestingEmployee(),
+                NotificationType.SWAP_REJECTED, "Your shift swap request was rejected.");
+
         return toResponse(request);
     }
 
