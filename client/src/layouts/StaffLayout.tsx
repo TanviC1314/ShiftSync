@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { NotificationBell } from "@/components/NotificationBell";
 
 const NAV_ITEMS = [
   { to: "/staff", label: "Home", icon: "🏠" },
@@ -19,9 +20,12 @@ export function StaffLayout() {
           <p className="text-base font-bold text-brand-700">ShiftSync</p>
           <p className="text-xs text-slate-500">Hi {session?.fullName?.split(" ")[0]}</p>
         </div>
-        <button onClick={logout} className="text-sm text-slate-500 underline-offset-2 hover:underline">
-          Log out
-        </button>
+        <div className="flex items-center gap-2">
+          <NotificationBell />
+          <button onClick={logout} className="text-sm text-slate-500 underline-offset-2 hover:underline">
+            Log out
+          </button>
+        </div>
       </header>
       <main className="flex-1 px-4 py-5 pb-20">
         <Outlet />

@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { NotificationBell } from "@/components/NotificationBell";
 
 const NAV_ITEMS = [
   { to: "/owner", label: "Dashboard", end: true },
@@ -38,6 +39,7 @@ export function OwnerLayout() {
             </nav>
           </div>
           <div className="flex items-center gap-3">
+            <NotificationBell />
             <div className="text-right text-sm">
               <p className="font-medium text-slate-800">{session?.fullName}</p>
               <p className="text-xs text-slate-500">{session?.businessName}</p>
